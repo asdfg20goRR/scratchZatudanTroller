@@ -15,7 +15,7 @@
 Pythonがシステムに入っている場合は
 ```
 git clone https://github.com/asdfg20goRR/scratchZatudanTroller.git && cd scratchZatudanTroller
-python main.py -m "IM TROLLING THIS STUDIO! :D
+python main.py -d 荒らすスタジオの数値ID(デフォルトはるる雑x1) -m "IM TROLLING THIS STUDIO! :D
 JOIN THE HUGE TROLL SERVER!"
 ```
 です。
