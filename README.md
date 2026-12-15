@@ -44,6 +44,7 @@ while 1:
     chars = string.ascii_letters + string.digits
     dfs = "".join(random.choices(chars, k=20))
     dsfdse = session.create_project(title=dfs)
+    dsfdse.share()
     time.sleep(10)
 ```
 どれもタイムアウトを長めの10秒に設定してあります。
