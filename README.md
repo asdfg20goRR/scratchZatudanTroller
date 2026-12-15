@@ -16,7 +16,7 @@ Pythonがシステムに入っている場合は
 ```
 git clone https://github.com/asdfg20goRR/scratchZatudanTroller.git && cd scratchZatudanTroller
 python main.py -d 荒らすスタジオの数値ID(デフォルトはるる雑x1) -m "IM TROLLING THIS STUDIO! :D
-JOIN THE HUGE TROLL SERVER!"
+JOIN THE HUGE TROLL SERVER! [$$$$]"
 ```
 です。
 ## 機能紹介
@@ -28,10 +28,11 @@ prs.add_argument("-n","--name",type=str,default="",help="使用するユーザ�
 prs.add_argument("-p","--pwrd",type=str,default="",help="使用するユーザーのパスワード")
 prs.add_argument("-m","--string",type=str,help="Troll文字列。スパ防は$")
 prs.add_argument("-d","--id",type=int,default=52220053,help="Trollするスタジオの数字ID。デフォルトはるる雑x1")
+prs.add_argument("-t","--timeout",type=int,default=10,help="タイムアウト")
 while 1:
     mjrt = dfsdf.string.replace("$",str(random.randint(1,9)))
     psd.post_comment(mjrt)
-    time.sleep(10)
+    time.sleep(to)
 ```
 ちなみにミニ難読化をしています。
 ### アカウント大量作成
@@ -45,6 +46,8 @@ while 1:
     dfs = "".join(random.choices(chars, k=20))
     dsfdse = session.create_project(title=dfs)
     dsfdse.share()
-    time.sleep(10)
+    psd.add_project(str(dsfdse.id))
+    print(f"adding projiect {dsfdse.title} to {psd.title} with timeout {to}")
+    time.sleep(to)
 ```
-どれもタイムアウトを長めの10秒に設定してあります。
+
