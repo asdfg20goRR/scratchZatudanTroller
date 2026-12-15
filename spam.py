@@ -7,8 +7,9 @@ def spam(name,pwrd,mm,id):
     while 1:
         mjrt = mm.replace("$",str(random.randint(1,9)))
         psd.post_comment(mjrt)
-        time.sleep(10)
         print(f"spam {mjrt} to {psd.title}")
+        time.sleep(10)
+        
 if __name__ == "__main__":
     import argparse
     prs = argparse.ArgumentParser()
