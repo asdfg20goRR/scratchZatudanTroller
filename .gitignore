@@ -3,3 +3,11 @@
 spam/
 
 project/
+
+#pycache
+
+__pycache__/
+
+#ビルドファイル
+
+*.spec
