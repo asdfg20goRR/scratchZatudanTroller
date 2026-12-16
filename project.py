@@ -1,7 +1,7 @@
 import scratchattach as sa
 import random,time,string
 
-def spam(name,pwrd,id,to):
+def project(name,pwrd,id,to):
     session = sa.login(name,pwrd)
     psd = session.connect_studio(studio_id=id)
     while 1:
@@ -21,4 +21,4 @@ if __name__ == "__main__":
     prs.add_argument("-d","--id",type=int,default=52220053,help="Trollするスタジオの数字ID。デフォルトはるる雑x1")
     prs.add_argument("-t","--timeout",type=int,default=10,help="タイムアウト")
     at = prs.parse_args()
-    spam(at.name,at.pwrd,at.id,at.timeout)
+    project(at.name,at.pwrd,at.id,at.timeout)

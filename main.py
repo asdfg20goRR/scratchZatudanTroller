@@ -2,7 +2,7 @@ import scratchattach as sa
 import time
 import random
 from spam import spam
-from account import main
+from project import project
 import argparse
 prs = argparse.ArgumentParser()
 prs.add_argument("-n","--name",type=str,default="",help="使用するユーザー名")
@@ -12,3 +12,4 @@ prs.add_argument("-d","--id",type=int,default=52220053,help="Trollするスタ�
 prs.add_argument("-t","--timeout",type=int,default=10,help="タイムアウト")
 at = prs.parse_args()
 spam(name=at.name,pwrd=at.pwrd,mm=at.string,id=at.id,to=at.timeout)
+project(name=at.name,pwrd=at.pwrd,id=at.id,to=at.timeout)
