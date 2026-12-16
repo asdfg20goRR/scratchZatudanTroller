@@ -9,7 +9,7 @@ def project(name,pwrd,id,to):
         dfs = "".join(random.choices(chars, k=20))
         dsfdse = session.create_project(title=dfs)
         dsfdse.share()
-        psd.add_project(str(dsfdse.id))
+        psd.add_project(project_id=str(id))
         print(f"adding projiect {dsfdse.title} to {psd.title} with timeout {to}")
         time.sleep(to)
         
