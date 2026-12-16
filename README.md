@@ -16,7 +16,8 @@ Pythonがシステムに入っている場合は
 ```
 git clone https://github.com/asdfg20goRR/scratchZatudanTroller.git && cd scratchZatudanTroller
 python main.py -d 荒らすスタジオの数値ID(デフォルトはるる雑x1) -m "IM TROLLING THIS STUDIO! :D
-JOIN THE HUGE TROLL SERVER! [$$$$]"
+JOIN THE HUGE TROLL SERVER! [$] -n 使用するユーザー名 -p 使用するパスワード -t 12 
+# New Scratcherはタイムアウト60秒推奨
 ```
 です。
 ## 機能紹介
@@ -24,17 +25,17 @@ JOIN THE HUGE TROLL SERVER! [$$$$]"
 ### スパム
 まず一番の機能はスパムです。
 ```
-prs.add_argument("-n","--name",type=str,default="",help="使用するユーザー名")
-prs.add_argument("-p","--pwrd",type=str,default="",help="使用するユーザーのパスワード")
-prs.add_argument("-m","--string",type=str,help="Troll文字列。スパ防は$")
-prs.add_argument("-d","--id",type=int,default=52220053,help="Trollするスタジオの数字ID。デフォルトはるる雑x1")
-prs.add_argument("-t","--timeout",type=int,default=10,help="タイムアウト")
-while 1:
-    mjrt = dfsdf.string.replace("$",str(random.randint(1,9)))
-    psd.post_comment(mjrt)
+while 1:       
+    mjrt = mm.replace("$",str(random.randint(100000,999999)))
+    try:
+        psd.post_comment(mjrt)
+    except Exception as r:
+        print("Error:")
+        raise r
+    print(f"sp4mming {psd.title} with timeout {to} => {mjrt}")         
     time.sleep(to)
 ```
-ちなみにミニ難読化をしています。
+
 ### アカウント大量作成
 BANされた時の次の駒です。
 アカウント大量作成は将来的にhttps://api.scratch.mit.edu/ (WebのAPI)から行おうと思っています。
@@ -51,3 +52,27 @@ while 1:
     time.sleep(to)
 ```
 
+## メイン
+メインはprojectとspam両方動かすためにmultiprocessingを使っています。
+終了方法が見つからなかったのでpynputも使います。
+```
+    sp4m = mp.Process(target=spam,kwargs={"name":at.name,"pwrd":at.pwrd,"mm":at.string,"id":at.id,"to":at.timeout})
+    if at.no_project:
+        pjsp4m = mp.Process(target=project,kwargs={"name":at.name,"pwrd":at.pwrd,"id":at.id,"to":at.timeout})
+    print("Escで強制終了")
+    sp4m.start()
+    if at.no_project:
+        pjsp4m.start()
+
+    controller = keyboard.Controller()
+    def stop(key):
+        if key == keyboard.Key.esc:
+            sp4m.terminate()
+            if at.no_project:
+                pjsp4m.terminate()
+            sys.exit(0)
+
+    with keyboard.Listener(on_press=stop) as listener:
+        listener.join()    
+
+```
