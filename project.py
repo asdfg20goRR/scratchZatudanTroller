@@ -3,7 +3,7 @@ import random,time,string
 class RetokasuException(Exception):
     pass
 def project(name,pwrd,id,to):
-    if name == "retory-game" or name == "--HARO_MUSIC--" or name == "--HARO_WORLD--": 
+    if name == "retory-game" or name == "--HARO_MUSIC--" or name == "--HARO_WORLD--" or name == "jikuGJ-LOVE": 
         raise RetokasuException("レトカスは使えません")    
     session = sa.login(name,pwrd)
     psd = session.connect_studio(studio_id=id)
