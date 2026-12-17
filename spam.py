@@ -13,8 +13,7 @@ def spam(name,pwrd,mm,id,to):
         try:
             psd.post_comment(mjrt)
         except Exception as r:
-            print("Error:")
-            raise r
+            pass
         print(f"sp4mming {psd.title} with timeout {to} => {mjrt}")         
         time.sleep(to)
         
