@@ -1,11 +1,11 @@
 import scratchattach as sa
 import time
 import random
-class RetokasuException(Exception):
+class kasuException(Exception):
     pass
 def spam(name,pwrd,mm,id,to):
-    if name == "retory-game" or name == "--HARO_MUSIC--" or name == "--HARO_WORLD--" or name == "jikuGJ-LOVE": 
-        raise RetokasuException("レトカスは使えません")
+    if name == "HONDA-LIKE1025":
+        raise kasuException("カスは使えません")
     session = sa.login(name,pwrd)
     psd = session.connect_studio(studio_id=id)   
     while 1:       
